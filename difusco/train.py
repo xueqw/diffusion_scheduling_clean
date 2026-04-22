@@ -14,14 +14,13 @@ from pytorch_lightning.utilities import rank_zero_info
 
 
 def arg_parser():
-  parser = ArgumentParser(description='Train a Pytorch-Lightning diffusion model on a TSP dataset.')
-  parser.add_argument('--task', type=str, required=True)
+  parser = ArgumentParser(description='Train a DAG priority model or DAG priority diffusion model.')
+  parser.add_argument('--task', type=str, required=True,
+                      choices=['dag_priority', 'dag_priority_diffusion'])
   parser.add_argument('--storage_path', type=str, required=True)
-  parser.add_argument('--training_split', type=str, default='data/tsp/tsp50_train_concorde.txt')
-  parser.add_argument('--training_split_label_dir', type=str, default=None,
-                      help="Directory containing labels for training split (used for MIS).")
-  parser.add_argument('--validation_split', type=str, default='data/tsp/tsp50_test_concorde.txt')
-  parser.add_argument('--test_split', type=str, default='data/tsp/tsp50_test_concorde.txt')
+  parser.add_argument('--training_split', type=str, default='data/dag_priority_synth/train.json')
+  parser.add_argument('--validation_split', type=str, default='data/dag_priority_synth/val.json')
+  parser.add_argument('--test_split', type=str, default='data/dag_priority_synth/test.json')
   parser.add_argument('--validation_examples', type=int, default=64)
 
   parser.add_argument('--batch_size', type=int, default=64)
@@ -32,9 +31,8 @@ def arg_parser():
 
   parser.add_argument('--num_workers', type=int, default=16)
   parser.add_argument('--fp16', action='store_true')
-  parser.add_argument('--use_activation_checkpoint', action='store_true')
 
-  parser.add_argument('--diffusion_type', type=str, default='gaussian')
+  parser.add_argument('--diffusion_type', type=str, default='gaussian', choices=['gaussian'])
   parser.add_argument('--diffusion_schedule', type=str, default='linear')
   parser.add_argument('--diffusion_steps', type=int, default=1000)
   parser.add_argument('--inference_diffusion_steps', type=int, default=1000)
@@ -45,10 +43,6 @@ def arg_parser():
 
   parser.add_argument('--n_layers', type=int, default=12)
   parser.add_argument('--hidden_dim', type=int, default=256)
-  parser.add_argument('--sparse_factor', type=int, default=-1)
-  parser.add_argument('--aggregation', type=str, default='sum')
-  parser.add_argument('--two_opt_iterations', type=int, default=1000)
-  parser.add_argument('--save_numpy_heatmap', action='store_true')
   parser.add_argument('--dag_teacher_order_key', type=str, default='teacher_order')
   parser.add_argument('--dag_teacher_priority_key', type=str, default='teacher_priority')
   parser.add_argument('--dag_value_loss_weight', type=float, default=1.0)
@@ -72,7 +66,7 @@ def arg_parser():
   parser.add_argument('--dag_disable_diffusion_aux_losses', action='store_true')
   parser.add_argument('--dag_disable_diffusion_value_loss', action='store_true')
 
-  parser.add_argument('--project_name', type=str, default='tsp_diffusion')
+  parser.add_argument('--project_name', type=str, default='dag_priority')
   parser.add_argument('--wandb_entity', type=str, default=None)
   parser.add_argument('--wandb_logger_name', type=str, default=None)
   parser.add_argument('--disable_wandb', action='store_true')
@@ -94,15 +88,7 @@ def main(args):
   epochs = args.num_epochs
   project_name = args.project_name
 
-  if args.task == 'tsp':
-    from pl_tsp_model import TSPModel
-    model_class = TSPModel
-    saving_mode = 'min'
-  elif args.task == 'mis':
-    from pl_mis_model import MISModel
-    model_class = MISModel
-    saving_mode = 'max'
-  elif args.task == 'dag_priority':
+  if args.task == 'dag_priority':
     from pl_dag_priority_model import DAGPriorityModel
     model_class = DAGPriorityModel
     saving_mode = 'min'

@@ -1,0 +1,130 @@
+{
+  "config": {
+    "validation_split": "E:\\Github Project\\Diffusion Scheduling\\data\\dag_priority_synth_hard_multi\\val.json",
+    "test_split": "E:\\Github Project\\Diffusion Scheduling\\data\\dag_priority_synth_hard_multi\\test.json",
+    "seed": 7,
+    "ks": [
+      8,
+      16,
+      32
+    ],
+    "stds": [
+      0.03,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3
+    ]
+  },
+  "results": {
+    "8": {
+      "best_std": 0.3,
+      "validation_tuning": [
+        {
+          "std": 0.03,
+          "val_best_mean": 97.97395833333333
+        },
+        {
+          "std": 0.05,
+          "val_best_mean": 97.86197916666667
+        },
+        {
+          "std": 0.1,
+          "val_best_mean": 97.71614583333333
+        },
+        {
+          "std": 0.15,
+          "val_best_mean": 97.61979166666667
+        },
+        {
+          "std": 0.2,
+          "val_best_mean": 97.45572916666667
+        },
+        {
+          "std": 0.3,
+          "val_best_mean": 97.2734375
+        }
+      ],
+      "test": {
+        "heft_mean": 90.94010416666667,
+        "heft_noisy_best_of_k_mean": 89.9453125,
+        "teacher_mean": 90.94010416666667,
+        "gap_vs_teacher": -0.9947916666666714,
+        "mean_improvement_over_heft": 0.9947916666666666
+      }
+    },
+    "16": {
+      "best_std": 0.3,
+      "validation_tuning": [
+        {
+          "std": 0.03,
+          "val_best_mean": 97.97135416666667
+        },
+        {
+          "std": 0.05,
+          "val_best_mean": 97.75
+        },
+        {
+          "std": 0.1,
+          "val_best_mean": 97.62760416666667
+        },
+        {
+          "std": 0.15,
+          "val_best_mean": 97.52083333333333
+        },
+        {
+          "std": 0.2,
+          "val_best_mean": 97.296875
+        },
+        {
+          "std": 0.3,
+          "val_best_mean": 97.10416666666667
+        }
+      ],
+      "test": {
+        "heft_mean": 90.94010416666667,
+        "heft_noisy_best_of_k_mean": 89.76041666666667,
+        "teacher_mean": 90.94010416666667,
+        "gap_vs_teacher": -1.1796875,
+        "mean_improvement_over_heft": 1.1796875
+      }
+    },
+    "32": {
+      "best_std": 0.3,
+      "validation_tuning": [
+        {
+          "std": 0.03,
+          "val_best_mean": 97.89322916666667
+        },
+        {
+          "std": 0.05,
+          "val_best_mean": 97.75
+        },
+        {
+          "std": 0.1,
+          "val_best_mean": 97.5703125
+        },
+        {
+          "std": 0.15,
+          "val_best_mean": 97.4453125
+        },
+        {
+          "std": 0.2,
+          "val_best_mean": 97.19270833333333
+        },
+        {
+          "std": 0.3,
+          "val_best_mean": 96.98697916666667
+        }
+      ],
+      "test": {
+        "heft_mean": 90.94010416666667,
+        "heft_noisy_best_of_k_mean": 89.68229166666667,
+        "teacher_mean": 90.94010416666667,
+        "gap_vs_teacher": -1.2578125,
+        "mean_improvement_over_heft": 1.2578125
+      }
+    }
+  }
+}

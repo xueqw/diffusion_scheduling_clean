@@ -349,19 +349,21 @@ At minimum compare against:
 
 Without the GNN regression baseline, it will be hard to tell whether gains come from diffusion or simply from better graph features.
 
-## 15. Mapping to the Current DIFUSCO Repository
+## 15. Mapping to the Current Repository
 
-The current repository already contains most of the reusable infrastructure:
+The trimmed repository now centers the DAG scheduling path:
 
 - diffusion schedules in `difusco/utils/diffusion_schedulers.py`
 - training loop in `difusco/train.py`
-- shared Lightning logic in `difusco/pl_meta_model.py`
-- GNN encoder in `difusco/models/gnn_encoder.py`
+- baseline DAG priority model in `difusco/pl_dag_priority_model.py`
+- diffusion DAG priority model in `difusco/pl_dag_priority_diffusion_model.py`
+- scheduling and teacher helpers in `difusco/utils/dag_scheduling_utils.py` and `difusco/utils/dag_teacher_utils.py`
 
-Recommended new files:
+Core dataset and model files:
 
 - `difusco/co_datasets/dag_priority_dataset.py`
 - `difusco/pl_dag_priority_model.py`
+- `difusco/pl_dag_priority_diffusion_model.py`
 - `difusco/utils/dag_scheduling_utils.py`
 - `difusco/utils/dag_teacher_utils.py`
 

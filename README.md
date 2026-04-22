@@ -1,13 +1,6 @@
-# DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization
+# DAG Priority Diffusion Scheduling
 
-See ["DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization"](https://arxiv.org/abs/2302.08224) for the paper associated with this codebase.
-
-![Alt text](tsp_illustration.png?raw=true "TSP Illustration of DIFUSCO")
-
-<div align="center">
-    <img src="gaussian_difusco_demo_v2.gif" alt="Gaussian" width="256px">
-  <img src="bernouli_difusco_demo.gif" alt="Bernouli" width="256px">
-</div>
+This repository is now trimmed to the DAG scheduling main line built on top of the original DIFUSCO codebase. The focus is continuous node-priority learning, Gaussian diffusion refinement, precedence-aware decoding, and heterogeneous makespan evaluation.
 
 ## Setup
 
@@ -16,36 +9,60 @@ conda env create -f environment.yml
 conda activate difusco
 ```
 
-Running TSP experiments requires installing the additional cython package for merging the diffusion heatmap results:
-
-```bash
-cd difusco/utils/cython_merge
-python setup.py build_ext --inplace
-cd -
-```
-
 ## Codebase Structure
 
-* `difusco/pl_meta_model.py`: the code for a meta pytorch-lightning model for training and evaluation.
-* `difusco/pl_tsp_model.py`: the code for the TSP problem
-* `difusco/pl_mis_model.py`: the code for the MIS problem
-* `difusco/trian.py`: the handler for training and evaluation
+- `difusco/train.py`: DAG training and evaluation entrypoint
+- `difusco/pl_dag_priority_model.py`: baseline DAG priority regression model
+- `difusco/pl_dag_priority_diffusion_model.py`: diffusion refiner with proposal and value heads
+- `difusco/co_datasets/dag_priority_dataset.py`: DAG dataset loader and feature construction
+- `difusco/utils/dag_scheduling_utils.py`: ready-set decoding, EFT scheduling, and HEFT-style baselines
+- `difusco/utils/dag_teacher_utils.py`: teacher order and priority helpers
 
 ## Data
 
-Please check the `data` folder.
+- synthetic DAG datasets live under `data/dag_priority_*`
+- external DAG benchmarks live under `data/external_ccr0.2_n20q8`
+- generation script: `data/generate_dag_priority_synth.py`
 
-## Reproduction
+## Training
 
-Please check the [reproducing_scripts](reproducing_scripts.md) for more details.
+Baseline:
 
-## Pretrained Checkpoints
+```bash
+cd difusco
+python train.py \
+  --task dag_priority \
+  --storage_path .. \
+  --training_split data/dag_priority_synth/train.json \
+  --validation_split data/dag_priority_synth/val.json \
+  --test_split data/dag_priority_synth/test.json \
+  --do_train --do_test
+```
 
-Please download the pretrained model checkpoints from [here](https://drive.google.com/drive/folders/1IjaWtkqTAs7lwtFZ24lTRspE0h1N6sBH?usp=sharing).
+Diffusion:
+
+```bash
+cd difusco
+python train.py \
+  --task dag_priority_diffusion \
+  --storage_path .. \
+  --training_split data/dag_priority_synth/train.json \
+  --validation_split data/dag_priority_synth/val.json \
+  --test_split data/dag_priority_synth/test.json \
+  --do_train --do_test
+```
+
+## Docs
+
+Start with:
+
+- `docs/dag_priority_diffusion_design.md`
+- `docs/dag_priority_data_format.md`
+- `docs/dag_priority_diffusion_necessity.md`
 
 ## Reference
 
-If you found this codebase useful, please consider citing the paper:
+If this repository is useful, please cite the original DIFUSCO paper that inspired the diffusion setup:
 
 ```
 @inproceedings{
